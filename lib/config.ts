@@ -7,10 +7,10 @@ export const SITE = {
   url: "https://example.com",
 
   // اسم الكيان اللي بيعلن — لازم يطابق الاسم اللي في Advertiser verification في جوجل ادز
-  brand: "Grandeur Spaces",
-  brandAr: "جراندير سبيسز",
+  brand: "one click",
+  brandAr: "ون كليك",
   brandRole: "استشاري عقاري مستقل",
-  email: "leads@grandeur-spaces.com",
+  email: "leads@onelcilk.com",
   address: "القاهرة، مصر",
 
   phone: "01001090433",
