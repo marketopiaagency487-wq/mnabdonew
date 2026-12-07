@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* لاندين مونتن فيو — بألوان مدينة مصر (أخضر عميق + ذهبي + أحمر العرض) */
+@theme {
+  --color-ink: #10201b;      /* نصوص */
+  --color-navy: #123a32;     /* deep: الهيرو والسكاشن الداكنة والعناوين */
+  --color-blue: #2a7a68;     /* accent: الإيبرو والتفاصيل */
+  --color-sky: #e3c98f;      /* highlight on dark */
+  --color-tint: #dfece6;     /* chips / tabs */
+  --color-green: #1d5a4b;    /* CTA */
+  --color-leaf: #2a7a68;     /* CTA hover */
+  --color-gold: #b0893a;
+  --color-offer: #a3262a;    /* لون العرض */
+  --color-offer-2: #c2333a;
+  --color-cream: #f7f3ea;
+  --color-sand: #ebe2cf;
+  --color-wa: #1fb355;
+
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Alexandria Variable", "IBM Plex Sans Arabic", sans-serif;
+  --font-latin: "Cormorant Garamond", serif;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { max-width: 100%; overflow-x: clip; }
+body { font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); }
+img, svg, iframe { max-width: 100%; }
+
+/* ركن مقصوص — توقيع الستايل */
+.cut { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+.cut-lg { clip-path: polygon(0 0, calc(100% - 56px) 0, 100% 56px, 100% 100%, 0 100%); }
+[dir="rtl"] .cut { clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px); }
+[dir="rtl"] .cut-lg { clip-path: polygon(56px 0, 100% 0, 100% 100%, 0 100%, 0 56px); }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes wa-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(31,179,85,.5) } 60% { box-shadow: 0 0 0 16px rgba(31,179,85,0) } }
+.wa-pulse { animation: wa-pulse 2.2s infinite; }
+
+input[type="range"] { accent-color: var(--color-green); }
+
+@media (max-width: 767px) {
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .wa-pulse { animation: none; }
+}
