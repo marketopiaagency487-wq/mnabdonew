@@ -4,7 +4,7 @@
 
 export const SITE = {
   // ⚠️ حط الدومين الجديد هنا قبل الرفع (بدون / في الآخر)
-  url: "https://example.com",
+  url: "https://madinitmisrdev.org",
 
   // اسم الكيان اللي بيعلن — لازم يطابق الاسم اللي في Advertiser verification في جوجل ادز
   brand: "one click",
