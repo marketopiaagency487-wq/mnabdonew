@@ -2,29 +2,14 @@ import Image from "next/image";
 import { ChevronDown, Download } from "lucide-react";
 import { DEV_TIMELINE, DEVELOPER, FAQ, PRICING, PROJECTS, SITE } from "@/lib/config";
 import { LeadButton, LeadForm } from "./lead";
+import { Wordmark } from "./wordmark";
 import { CallLink, Eyebrow, Reveal, WaLink, WhatsAppIcon } from "./ui";
-
-/* لوجو المطوّر — بيظهر كتعريف بالمطوّر بس، مش كلوجو للموقع */
-export function DevLogo({ white = false, className = "h-14 w-auto" }: { white?: boolean; className?: string }) {
-  return (
-    <Image
-      src={white ? DEVELOPER.logoWhite : DEVELOPER.logo}
-      alt={`شعار ${DEVELOPER.name} — المطوّر`}
-      width={766}
-      height={648}
-      className={className}
-    />
-  );
-}
 
 export function DevBadge() {
   return (
-    <div className="mt-6 flex w-fit items-center gap-3 rounded-xl bg-white/95 px-3 py-2 text-ink shadow-lg">
-      <DevLogo className="h-14 w-auto" />
-      <span className="border-r border-ink/15 pr-3 text-xs leading-tight text-ink/60">
-        المطوّر
-        <span className="block font-bold text-navy">{DEVELOPER.name}</span>
-      </span>
+    <div className="mt-7 flex w-fit items-center gap-4 rounded-xl border border-white/15 bg-navy/70 px-4 py-3 backdrop-blur">
+      <span className="text-xs leading-tight text-white/60">المطوّر</span>
+      <Wordmark />
     </div>
   );
 }
@@ -97,8 +82,8 @@ export function Developer() {
     <section className="py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:items-center">
         <Reveal>
-          <div className="cut grid place-items-center rounded-2xl bg-white p-10 ring-1 ring-ink/5">
-            <DevLogo className="h-40 w-auto" />
+          <div className="cut grid place-items-center rounded-2xl bg-navy p-12">
+            <Wordmark size="lg" />
           </div>
         </Reveal>
         <div>

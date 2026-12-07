@@ -5,6 +5,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { SITE } from "@/lib/config";
 import { trackCall } from "@/lib/track";
 import { LeadButton } from "./lead";
+import { Wordmark } from "./wordmark";
 import { WaLink, WhatsAppIcon } from "./ui";
 
 const NAV: [string, string][] = [
@@ -34,13 +35,8 @@ export function Header({ nav = NAV, sub = "مشروعات مدينة مصر" }: 
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-20">
-        <a href="/" className="min-w-0 leading-tight">
-          <span className={`block whitespace-nowrap font-latin text-[17px] font-semibold tracking-[0.1em] sm:text-2xl sm:tracking-[0.14em] ${dark ? "text-navy" : "text-white"}`}>
-            {SITE.brand.toUpperCase()}
-          </span>
-          <span className={`block truncate text-[10px] sm:text-[11px] ${dark ? "text-ink/55" : "text-white/70"}`}>
-            {SITE.brandRole} · {sub}
-          </span>
+        <a href="/" className="min-w-0" aria-label={`مشروعات مدينة مصر — ${sub}`}>
+          <Wordmark dark={dark} />
         </a>
         <nav className={`hidden items-center gap-6 text-sm font-semibold lg:flex ${dark ? "text-navy" : "text-white/90"}`}>
           {nav.map(([h, l]) => (

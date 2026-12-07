@@ -392,6 +392,4 @@ export const FAQ: { q: string; a: string }[] = [
 
 export const DEVELOPER = {
   name: "مدينة مصر للإسكان والتعمير",
-  logo: "/images/madinet-masr-logo.webp",
-  logoWhite: "/images/madinet-masr-logo-white.webp",
 };
