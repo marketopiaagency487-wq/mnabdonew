@@ -9,14 +9,15 @@ import { WaLink, WhatsAppIcon } from "./ui";
 
 const NAV: [string, string][] = [
   ["#offer", "العرض"],
-  ["#projects", "المشروعات"],
+  ["/sarai/", "سراي"],
+  ["/tajcity/", "تاج سيتي"],
+  ["/butterfly/", "ذا باترفلاي"],
   ["#payment", "السداد"],
   ["#location", "الموقع"],
-  ["#gallery", "الصور"],
   ["#faq", "أسئلة شائعة"],
 ];
 
-export function Header() {
+export function Header({ nav = NAV, sub = "مشروعات مدينة مصر" }: { nav?: [string, string][]; sub?: string }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -33,16 +34,16 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-20">
-        <a href="#top" className="min-w-0 leading-tight">
+        <a href="/" className="min-w-0 leading-tight">
           <span className={`block whitespace-nowrap font-latin text-[17px] font-semibold tracking-[0.1em] sm:text-2xl sm:tracking-[0.14em] ${dark ? "text-navy" : "text-white"}`}>
             {SITE.brand.toUpperCase()}
           </span>
           <span className={`block truncate text-[10px] sm:text-[11px] ${dark ? "text-ink/55" : "text-white/70"}`}>
-            {SITE.brandRole} · مشروعات مدينة مصر
+            {SITE.brandRole} · {sub}
           </span>
         </a>
         <nav className={`hidden items-center gap-6 text-sm font-semibold lg:flex ${dark ? "text-navy" : "text-white/90"}`}>
-          {NAV.map(([h, l]) => (
+          {nav.map(([h, l]) => (
             <a key={h} href={h} className="transition hover:text-gold">
               {l}
             </a>
@@ -74,7 +75,7 @@ export function Header() {
       </div>
       {open && (
         <nav className="border-t border-ink/10 bg-cream px-4 pb-3 lg:hidden">
-          {NAV.map(([h, l]) => (
+          {nav.map(([h, l]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="block border-b border-ink/5 py-3 font-semibold text-navy last:border-0">
               {l}
             </a>

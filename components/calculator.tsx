@@ -7,8 +7,8 @@ import { LeadButton } from "./lead";
 const DOWNS = [2.5, 5, 10];
 const fmt = (n: number) => `${Math.round(n).toLocaleString("en-US")} ج.م`;
 
-export function Calculator() {
-  const [idx, setIdx] = useState(0);
+export function Calculator({ only }: { only?: string }) {
+  const [idx, setIdx] = useState(() => Math.max(0, PROJECTS.findIndex((x) => x.id === only)));
   const p = PROJECTS[idx];
   const [prices, setPrices] = useState(() => PROJECTS.map((x) => x.calc.min));
   const [years, setYears] = useState(() => PROJECTS.map((x) => x.calc.years[x.calc.years.length - 1]));
@@ -21,6 +21,7 @@ export function Calculator() {
 
   return (
     <div className="cut overflow-hidden rounded-2xl bg-white text-ink shadow-2xl">
+      {!only && (
       <div className="flex gap-1 bg-tint p-1.5">
         {PROJECTS.map((x, i) => (
           <button
@@ -34,6 +35,10 @@ export function Calculator() {
           </button>
         ))}
       </div>
+      )}
+      {only && (
+        <div className="bg-tint px-5 py-3.5 font-display font-bold text-navy sm:px-7">حاسبة أقساط {p.short}</div>
+      )}
       <div className="p-5 sm:p-7">
         <label htmlFor="calc-price" className="flex items-baseline justify-between gap-2 text-sm text-ink/70">
           <span>سعر الوحدة (استرشادي)</span>
